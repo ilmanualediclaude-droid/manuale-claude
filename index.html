@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Il Manuale di Claude — La Guida Pratica | 100 Prompt Pronti all'Uso</title>
+<meta name="description" content="L'unica guida italiana per usare Claude AI in modo professionale. 100 prompt pronti, zero tecnicismi. Risparmia 3 ore al giorno dal primo giorno.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & BASE ───────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: 'DM Sans', sans-serif; background: #fff; color: #1a1a1a; overflow-x: hidden; }
+img { max-width: 100%; display: block; }
+a { text-decoration: none; }
+
+/* ── VARIABLES ──────────────────────────────────────────── */
+:root {
+  --navy:    #0C1B3A;
+  --navy2:   #152850;
+  --navy3:   #1A3A72;
+  --gold:    #C8982A;
+  --gold-l:  #FDF5E4;
+  --gold-m:  #F0D48A;
+  --white:   #FFFFFF;
+  --off:     #F8F7F4;
+  --text:    #1a1a1a;
+  --muted:   #6B7280;
+  --border:  #E5E7EB;
+  --teal:    #0D7D6C;
+  --red:     #DC2626;
+}
+
+/* ── UTILITIES ──────────────────────────────────────────── */
+.container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.serif { font-family: 'Playfair Display', serif; }
+.gold { color: var(--gold); }
+.navy { color: var(--navy); }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--gold); color: var(--navy);
+  font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 15px;
+  padding: 14px 28px; border-radius: 6px; border: none; cursor: pointer;
+  transition: all .2s; white-space: nowrap;
+}
+.btn-primary:hover { background: #D4A830; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(200,152,42,.35); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: var(--navy);
+  font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 14px;
+  padding: 12px 24px; border-radius: 6px; border: 2px solid var(--navy); cursor: pointer;
+  transition: all .2s;
+}
+.btn-secondary:hover { background: var(--navy); color: #fff; }
+.tag {
+  display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 1.5px;
+  text-transform: uppercase; padding: 5px 14px; border-radius: 20px;
+}
+.section-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 12px;
+}
+
+/* ── STICKY NAV ─────────────────────────────────────────── */
+#nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(12,27,58,.97); backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(200,152,42,.2);
+  padding: 12px 0; transition: all .3s;
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  max-width: 1080px; margin: 0 auto; padding: 0 24px;
+}
+.nav-logo { font-family: 'Playfair Display', serif; font-size: 17px; color: #fff; font-weight: 700; }
+.nav-logo span { color: var(--gold); }
+.nav-cta { display: flex; align-items: center; gap: 16px; }
+.nav-price { color: rgba(255,255,255,.7); font-size: 13px; }
+.nav-price strong { color: var(--gold); font-size: 16px; }
+.nav-btn {
+  background: var(--gold); color: var(--navy); font-weight: 600; font-size: 13px;
+  padding: 9px 20px; border-radius: 5px; border: none; cursor: pointer;
+  transition: all .2s; font-family: 'DM Sans', sans-serif;
+}
+.nav-btn:hover { background: #D4A830; }
+
+/* ── HERO ───────────────────────────────────────────────── */
+#hero {
+  background: var(--navy);
+  padding: 120px 0 80px;
+  position: relative; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0; pointer-events: none;
+}
+.hero-circle1 {
+  position: absolute; width: 500px; height: 500px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(26,58,114,.6) 0%, transparent 70%);
+  top: -100px; right: -100px;
+}
+.hero-circle2 {
+  position: absolute; width: 300px; height: 300px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,152,42,.12) 0%, transparent 70%);
+  bottom: 0; left: 10%;
+}
+.hero-grid { display: grid; grid-template-columns: 1fr auto; gap: 64px; align-items: center; position: relative; z-index: 1; }
+.hero-pre { color: rgba(200,152,42,.9); font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; }
+.hero-pre span { background: rgba(200,152,42,.12); border: 1px solid rgba(200,152,42,.3); padding: 5px 14px; border-radius: 20px; }
+.hero-h1 { font-family: 'Playfair Display', serif; font-size: clamp(34px, 4vw, 52px); line-height: 1.12; color: #fff; margin-bottom: 20px; }
+.hero-h1 em { font-style: italic; color: var(--gold-m); }
+.hero-h1 strong { font-style: normal; }
+.hero-sub { font-size: 17px; color: rgba(255,255,255,.65); line-height: 1.7; margin-bottom: 36px; max-width: 540px; }
+.hero-sub b { color: rgba(255,255,255,.9); }
+.hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 40px; }
+.hero-guarantee { display: flex; align-items: center; gap: 6px; color: rgba(255,255,255,.5); font-size: 12px; }
+.hero-guarantee svg { opacity: .6; }
+.hero-stats { display: flex; gap: 32px; padding-top: 36px; border-top: 1px solid rgba(255,255,255,.08); }
+.hstat-num { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--gold); line-height: 1; }
+.hstat-label { font-size: 11px; color: rgba(255,255,255,.45); margin-top: 4px; text-transform: uppercase; letter-spacing: .8px; }
+
+/* ── BOOK MOCKUP ────────────────────────────────────────── */
+.book-wrap { position: relative; width: 220px; flex-shrink: 0; }
+.book-shadow { position: absolute; bottom: -20px; left: 10px; right: 10px; height: 30px; background: rgba(0,0,0,.4); filter: blur(12px); border-radius: 50%; }
+.book-cover {
+  width: 220px; height: 290px; border-radius: 4px 10px 10px 4px;
+  background: linear-gradient(135deg, #0C1B3A 0%, #1A3A72 60%, #0C1B3A 100%);
+  position: relative; overflow: hidden;
+  box-shadow: -4px 6px 0 rgba(0,0,0,.4), -1px 2px 8px rgba(0,0,0,.5);
+}
+.book-spine {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 18px;
+  background: linear-gradient(to right, #050E1F, #0C1B3A);
+}
+.book-content { padding: 24px 20px 20px 28px; position: relative; z-index: 1; }
+.book-deco {
+  position: absolute; right: -30px; top: -30px; width: 160px; height: 160px;
+  border-radius: 50%; background: rgba(26,58,114,.5);
+}
+.book-deco2 {
+  position: absolute; right: -10px; bottom: 20px; width: 100px; height: 100px;
+  border-radius: 50%; background: rgba(200,152,42,.08);
+}
+.book-gold-line { width: 60px; height: 3px; background: var(--gold); margin-bottom: 12px; }
+.book-title-txt { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: #fff; line-height: 1.2; margin-bottom: 6px; }
+.book-sub-txt { font-size: 10px; color: rgba(255,255,255,.6); letter-spacing: .5px; text-transform: uppercase; margin-bottom: 16px; }
+.book-pills { display: flex; flex-direction: column; gap: 4px; }
+.book-pill { font-size: 8.5px; color: rgba(200,152,42,.8); background: rgba(200,152,42,.08); border: 1px solid rgba(200,152,42,.2); padding: 3px 8px; border-radius: 3px; display: inline-block; }
+.book-badge {
+  position: absolute; bottom: 16px; right: 16px;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--gold); display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+}
+.book-badge-num { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--navy); line-height: 1; }
+.book-badge-txt { font-size: 7.5px; font-weight: 600; color: var(--navy); text-transform: uppercase; letter-spacing: .3px; }
+
+/* ── URGENCY BANNER ─────────────────────────────────────── */
+#urgency {
+  background: var(--red); color: #fff; text-align: center; padding: 12px;
+  font-size: 13px; font-weight: 500;
+}
+#urgency strong { font-weight: 700; }
+.countdown { display: inline-flex; align-items: center; gap: 4px; margin: 0 8px; background: rgba(0,0,0,.2); padding: 3px 10px; border-radius: 4px; font-family: monospace; font-size: 14px; font-weight: 700; }
+
+/* ── PROOF BAR ──────────────────────────────────────────── */
+#proofbar { background: var(--off); border-bottom: 1px solid var(--border); padding: 20px 0; }
+.proof-row { display: flex; align-items: center; justify-content: center; gap: 48px; flex-wrap: wrap; }
+.proof-item { display: flex; align-items: center; gap: 10px; }
+.proof-num { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--navy); }
+.proof-label { font-size: 11px; color: var(--muted); line-height: 1.4; max-width: 110px; }
+.proof-divider { width: 1px; height: 36px; background: var(--border); }
+
+/* ── PROBLEMA ───────────────────────────────────────────── */
+#problema { padding: 96px 0; }
+.prob-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.prob-text .section-label { margin-bottom: 16px; }
+.prob-h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px,3vw,40px); line-height: 1.2; color: var(--navy); margin-bottom: 20px; }
+.prob-p { font-size: 15.5px; color: var(--muted); line-height: 1.75; margin-bottom: 16px; }
+.prob-p strong { color: var(--text); }
+.prob-cards { display: flex; flex-direction: column; gap: 12px; }
+.prob-card { background: var(--off); border-radius: 10px; padding: 18px 20px; border-left: 4px solid var(--gold); }
+.prob-card-q { font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+.prob-card-a { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+/* ── DATI MERCATO ───────────────────────────────────────── */
+#dati { background: var(--navy); padding: 72px 0; }
+.dati-title { font-family: 'Playfair Display', serif; font-size: clamp(24px,2.5vw,36px); color: #fff; text-align: center; margin-bottom: 48px; }
+.dati-title em { font-style: italic; color: var(--gold-m); }
+.dati-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-bottom: 36px; }
+.dati-cell { background: rgba(255,255,255,.04); padding: 28px 24px; text-align: center; }
+.dati-cell:first-child { border-radius: 10px 0 0 10px; }
+.dati-cell:last-child { border-radius: 0 10px 10px 0; }
+.dati-num { font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 700; color: var(--gold); line-height: 1; margin-bottom: 8px; }
+.dati-lbl { font-size: 12.5px; color: rgba(255,255,255,.55); line-height: 1.5; }
+.dati-source { font-size: 10px; color: rgba(255,255,255,.25); margin-top: 6px; }
+.dati-alert { background: rgba(200,152,42,.1); border: 1px solid rgba(200,152,42,.25); border-radius: 10px; padding: 20px 24px; text-align: center; }
+.dati-alert p { font-size: 15px; color: rgba(255,255,255,.8); line-height: 1.65; }
+.dati-alert strong { color: var(--gold); }
+
+/* ── SOLUZIONE ──────────────────────────────────────────── */
+#soluzione { padding: 96px 0; background: var(--off); }
+.sol-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.sol-h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px,3vw,40px); line-height: 1.2; color: var(--navy); margin-bottom: 20px; }
+.sol-p { font-size: 15.5px; color: var(--muted); line-height: 1.75; margin-bottom: 24px; }
+.sol-benefits { display: flex; flex-direction: column; gap: 12px; }
+.sol-benefit { display: flex; gap: 12px; align-items: flex-start; }
+.sol-check { width: 22px; height: 22px; border-radius: 50%; background: var(--teal); flex-shrink: 0; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sol-check svg { width: 12px; height: 12px; }
+.sol-benefit-text { font-size: 14.5px; color: var(--text); line-height: 1.55; }
+.sol-benefit-text strong { color: var(--navy); }
+.sol-visual { background: var(--white); border-radius: 16px; padding: 28px; box-shadow: 0 4px 32px rgba(0,0,0,.08); }
+.sol-visual-title { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 20px; }
+.sol-categories { display: flex; flex-direction: column; gap: 10px; }
+.sol-cat { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: var(--off); border-radius: 8px; }
+.sol-cat-info { display: flex; align-items: center; gap: 10px; }
+.sol-cat-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.sol-cat-name { font-size: 13px; font-weight: 500; color: var(--navy); }
+.sol-cat-count { font-size: 12px; color: var(--muted); background: var(--white); padding: 3px 10px; border-radius: 20px; border: 1px solid var(--border); }
+
+/* ── PROMPT PREVIEW ─────────────────────────────────────── */
+#prompts { padding: 96px 0; }
+.pr-header { text-align: center; margin-bottom: 56px; }
+.pr-h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px,3vw,40px); color: var(--navy); margin-bottom: 16px; line-height: 1.2; }
+.pr-sub { font-size: 16px; color: var(--muted); max-width: 520px; margin: 0 auto; line-height: 1.65; }
+.pr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 36px; }
+.pr-card { border: 1px solid var(--border); border-radius: 12px; padding: 20px; background: var(--white); transition: all .2s; }
+.pr-card:hover { border-color: var(--gold); box-shadow: 0 4px 20px rgba(200,152,42,.1); transform: translateY(-2px); }
+.pr-card-num { font-size: 10px; font-weight: 700; color: var(--gold); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+.pr-card-title { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 8px; line-height: 1.3; }
+.pr-card-preview { font-size: 12px; color: var(--muted); line-height: 1.55; }
+.pr-blur { position: relative; }
+.pr-blur::after {
+  content: 'Scopri tutti i 100 prompt →';
+  position: absolute; inset: 0; border-radius: 12px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,.92) 40%, rgba(255,255,255,1) 100%);
+  display: flex; align-items: flex-end; justify-content: center;
+  padding-bottom: 16px; font-size: 13px; font-weight: 600; color: var(--navy);
+  pointer-events: none;
+}
+.pr-cta { text-align: center; }
+.pr-cta-note { font-size: 13px; color: var(--muted); margin-top: 12px; }
+
+/* ── PER CHI ────────────────────────────────────────────── */
+#perchi { padding: 96px 0; background: var(--off); }
+.pc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.pc-card { border-radius: 16px; padding: 32px; }
+.pc-card.yes { background: var(--white); border: 1px solid rgba(13,125,108,.2); }
+.pc-card.no { background: var(--white); border: 1px solid var(--border); opacity: .85; }
+.pc-card-title { font-size: 16px; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+.pc-card.yes .pc-card-title { color: var(--teal); }
+.pc-card.no .pc-card-title { color: var(--muted); }
+.pc-item { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; font-size: 14px; line-height: 1.5; color: var(--text); }
+.pc-icon-yes { color: var(--teal); font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.pc-icon-no { color: #D1D5DB; font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+/* ── GARANZIA ───────────────────────────────────────────── */
+#garanzia { padding: 72px 0; background: var(--navy); }
+.gar-inner { max-width: 700px; margin: 0 auto; text-align: center; }
+.gar-badge { width: 80px; height: 80px; border-radius: 50%; background: var(--gold); margin: 0 auto 24px; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+.gar-badge-num { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--navy); line-height: 1; }
+.gar-badge-txt { font-size: 9px; font-weight: 700; color: var(--navy); text-transform: uppercase; letter-spacing: .5px; }
+.gar-h2 { font-family: 'Playfair Display', serif; font-size: 30px; color: #fff; margin-bottom: 16px; }
+.gar-p { font-size: 16px; color: rgba(255,255,255,.65); line-height: 1.75; margin-bottom: 24px; }
+.gar-quote { font-family: 'Playfair Display', serif; font-style: italic; font-size: 18px; color: var(--gold-m); line-height: 1.6; padding: 20px 32px; border-top: 1px solid rgba(255,255,255,.1); border-bottom: 1px solid rgba(255,255,255,.1); }
+
+/* ── PRICING ────────────────────────────────────────────── */
+#pricing { padding: 96px 0; }
+.pr2-header { text-align: center; margin-bottom: 56px; }
+.pr2-h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px,3vw,40px); color: var(--navy); margin-bottom: 12px; }
+.pr2-sub { font-size: 16px; color: var(--muted); }
+.pricing-grid { display: flex; justify-content: center; margin: 0 auto 32px; }
+.price-card { border: 1.5px solid var(--border); border-radius: 16px; padding: 28px 24px; background: var(--white); position: relative; }
+.price-card.featured { border-color: var(--gold); box-shadow: 0 8px 32px rgba(200,152,42,.18); transform: scale(1.03); }
+.price-top-badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: var(--gold); color: var(--navy); font-size: 11px; font-weight: 700; padding: 5px 16px; border-radius: 20px; letter-spacing: .5px; text-transform: uppercase; }
+.price-name { font-size: 14px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+.price-anchor { font-size: 13px; color: #D1D5DB; text-decoration: line-through; margin-bottom: 4px; }
+.price-main-num { display: flex; align-items: flex-start; gap: 2px; margin-bottom: 8px; }
+.price-currency { font-size: 22px; font-weight: 600; color: var(--navy); margin-top: 6px; }
+.price-amount { font-family: 'Playfair Display', serif; font-size: 56px; font-weight: 700; color: var(--navy); line-height: 1; }
+.price-desc { font-size: 13px; color: var(--muted); margin-bottom: 24px; line-height: 1.5; }
+.price-features { margin-bottom: 28px; }
+.price-feat { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text); margin-bottom: 9px; }
+.feat-check { color: var(--teal); font-size: 15px; flex-shrink: 0; }
+.price-cta { width: 100%; padding: 13px; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 14px; cursor: pointer; border: none; transition: all .2s; }
+.price-cta.gold { background: var(--gold); color: var(--navy); }
+.price-cta.gold:hover { background: #D4A830; }
+.price-cta.outline { background: transparent; color: var(--navy); border: 1.5px solid var(--border); }
+.price-cta.outline:hover { border-color: var(--navy); }
+.price-note { text-align: center; font-size: 12px; color: var(--muted); }
+
+/* ── FAQ ─────────────────────────────────────────────────── */
+#faq { padding: 96px 0; background: var(--off); }
+.faq-header { text-align: center; margin-bottom: 48px; }
+.faq-h2 { font-family: 'Playfair Display', serif; font-size: clamp(26px,3vw,38px); color: var(--navy); }
+.faq-list { max-width: 680px; margin: 0 auto; }
+.faq-item { border-bottom: 1px solid var(--border); }
+.faq-q { width: 100%; background: none; border: none; text-align: left; padding: 20px 0; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 600; color: var(--navy); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.faq-q svg { flex-shrink: 0; transition: transform .25s; }
+.faq-q.open svg { transform: rotate(45deg); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease, padding .3s; font-size: 14.5px; color: var(--muted); line-height: 1.75; }
+.faq-a.open { max-height: 300px; padding-bottom: 20px; }
+
+/* ── FINAL CTA ──────────────────────────────────────────── */
+#finalcta { padding: 96px 0; background: var(--navy); }
+.finalcta-inner { text-align: center; max-width: 700px; margin: 0 auto; }
+.finalcta-h2 { font-family: 'Playfair Display', serif; font-size: clamp(30px,3.5vw,46px); color: #fff; line-height: 1.15; margin-bottom: 20px; }
+.finalcta-h2 em { font-style: italic; color: var(--gold-m); }
+.finalcta-p { font-size: 16px; color: rgba(255,255,255,.6); margin-bottom: 36px; line-height: 1.65; }
+.finalcta-price-row { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 28px; }
+.fcp-old { font-size: 18px; color: rgba(255,255,255,.3); text-decoration: line-through; }
+.fcp-new { font-family: 'Playfair Display', serif; font-size: 52px; font-weight: 700; color: var(--gold); line-height: 1; }
+.fcp-new small { font-size: 22px; }
+.finalcta-btn { background: var(--gold); color: var(--navy); font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 17px; padding: 18px 48px; border-radius: 8px; border: none; cursor: pointer; transition: all .2s; display: inline-block; }
+.finalcta-btn:hover { background: #D4A830; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(200,152,42,.4); }
+.finalcta-trust { display: flex; align-items: center; justify-content: center; gap: 24px; margin-top: 28px; flex-wrap: wrap; }
+.trust-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: rgba(255,255,255,.4); }
+
+/* ── FOOTER ─────────────────────────────────────────────── */
+footer { background: #060F1F; padding: 32px 0; text-align: center; }
+footer p { font-size: 12px; color: rgba(255,255,255,.2); }
+
+/* ── RESPONSIVE ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .book-wrap { margin: 0 auto; }
+  .hero-stats { gap: 20px; flex-wrap: wrap; }
+  .prob-grid, .sol-grid, .pc-grid { grid-template-columns: 1fr; gap: 32px; }
+  .dati-grid { grid-template-columns: 1fr; }
+  .dati-cell { border-radius: 10px !important; }
+  .pr-grid { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; max-width: 360px; }
+  .price-card.featured { transform: none; }
+  .proof-row { gap: 24px; }
+  .proof-divider { display: none; }
+  .nav-cta { gap: 8px; }
+  .nav-price { display: none; }
+}
+
+/* ── ANIMATIONS ──────────────────────────────────────────── */
+.fade-up { opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s; }
+.fade-up.visible { opacity: 1; transform: none; }
+.delay-1 { transition-delay: .1s; }
+.delay-2 { transition-delay: .2s; }
+.delay-3 { transition-delay: .3s; }
+</style>
+</head>
+<body>
+
+<!-- URGENCY BANNER -->
+<div id="urgency">
+  ⚡ <strong>Offerta di Lancio:</strong> Prezzo speciale €27 (valore €97) —
+  <span class="countdown" id="countdown">47:23:11</span>
+  rimanenti
+</div>
+
+<!-- STICKY NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">Il Manuale di <span>Claude</span></div>
+    <div class="nav-cta">
+      <div class="nav-price">Solo <strong>€27</strong> <span style="text-decoration:line-through;opacity:.5">€97</span></div>
+      <button class="nav-btn" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">Acquista ora →</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-circle1"></div>
+    <div class="hero-circle2"></div>
+  </div>
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-pre"><span>L'unica guida italiana su Claude AI</span></div>
+        <h1 class="hero-h1">
+          Come qualsiasi professionista italiano risparmia
+          <em>3 ore al giorno</em>
+          con Claude — senza competenze tecniche
+        </h1>
+        <p class="hero-sub">
+          <b>100 prompt pronti all'uso.</b> 7 categorie professionali. Guida completa per chi parte da zero.
+          Apri Claude, incolla il prompt, ottieni il risultato in 30 secondi.
+        </p>
+        <div class="hero-actions">
+          <a href="#pricing" class="btn-primary" style="font-size:16px;padding:16px 32px;">
+            Voglio il Manuale — €27 →
+          </a>
+          <a href="#prompts" class="btn-secondary">Vedi i prompt</a>
+        </div>
+        <div class="hero-guarantee">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          Garanzia 30 giorni soddisfatti o rimborsati — senza domande
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hstat-num" data-target="100">0</div>
+            <div class="hstat-label">Prompt pronti</div>
+          </div>
+          <div>
+            <div class="hstat-num" data-target="7">0</div>
+            <div class="hstat-label">Categorie</div>
+          </div>
+          <div>
+            <div class="hstat-num" data-target="35">0</div>
+            <div class="hstat-label">Pagine</div>
+          </div>
+          <div>
+            <div class="hstat-num">3h</div>
+            <div class="hstat-label">Risparmiate / giorno</div>
+          </div>
+        </div>
+      </div>
+      <div class="book-wrap">
+        <div class="book-shadow"></div>
+        <div class="book-cover">
+          <div class="book-spine"></div>
+          <div class="book-deco"></div>
+          <div class="book-deco2"></div>
+          <div class="book-content">
+            <div class="book-gold-line"></div>
+            <div class="book-title-txt">IL MANUALE<br>DI CLAUDE</div>
+            <div class="book-sub-txt">La Guida Pratica</div>
+            <div class="book-pills">
+              <span class="book-pill">Email &amp; Comunicazione</span>
+              <span class="book-pill">Lavoro &amp; Produttività</span>
+              <span class="book-pill">Social Media</span>
+              <span class="book-pill">Ricerca &amp; Analisi</span>
+            </div>
+          </div>
+          <div class="book-badge">
+            <div class="book-badge-num">100</div>
+            <div class="book-badge-txt">Prompt</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF BAR -->
+<div id="proofbar">
+  <div class="container">
+    <div class="proof-row">
+      <div class="proof-item">
+        <div class="proof-num">€2,7B</div>
+        <div class="proof-label">Mercato EdTech Italia 2026</div>
+      </div>
+      <div class="proof-divider"></div>
+      <div class="proof-item">
+        <div class="proof-num">83%</div>
+        <div class="proof-label">PMI italiane senza formazione AI</div>
+      </div>
+      <div class="proof-divider"></div>
+      <div class="proof-item">
+        <div class="proof-num">3M</div>
+        <div class="proof-label">Ruoli digitali richiesti entro 2026</div>
+      </div>
+      <div class="proof-divider"></div>
+      <div class="proof-item">
+        <div class="proof-num">#0</div>
+        <div class="proof-label">Guide italiane su Claude esistenti</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEMA -->
+<section id="problema">
+  <div class="container">
+    <div class="prob-grid">
+      <div class="prob-text fade-up">
+        <div class="section-label">Il problema che nessuno dice ad alta voce</div>
+        <h2 class="prob-h2">Nel 2026, <em style="font-family:Playfair Display,serif;font-style:italic;">chi non usa l'AI</em> non viene licenziato.<br>Viene semplicemente <em style="font-family:Playfair Display,serif;font-style:italic;">sorpassato.</em></h2>
+        <p class="prob-p">Non è una questione di tecnologia. È una questione di <strong>tempo</strong>. Ogni giorno che passa, i tuoi colleghi — quelli che usano Claude — producono il doppio in metà tempo. Scrivono email migliori. Analizzano documenti più velocemente. Preparano presentazioni in minuti.</p>
+        <p class="prob-p">E tu? Stai ancora cercando tutorial in inglese, perdendo ore su YouTube, o peggio — <strong>non fai ancora nulla</strong> perché "sembra complicato".</p>
+        <p class="prob-p">Non è complicato. Nessuno te lo ha ancora spiegato bene, in italiano, con esempi reali del tuo lavoro.</p>
+      </div>
+      <div class="prob-cards fade-up delay-2">
+        <div class="prob-card">
+          <div class="prob-card-q">❝ "Ho provato Claude ma non ottengo risultati utili"</div>
+          <div class="prob-card-a">Il problema non è Claude. È che nessuno ti ha insegnato come scrivere un prompt che funziona davvero.</div>
+        </div>
+        <div class="prob-card">
+          <div class="prob-card-q">❝ "Ho paura di usare l'AI nel lavoro, non mi fido"</div>
+          <div class="prob-card-a">Comprensibile. Per questo questo manuale include anche gli errori da evitare e come verificare i risultati.</div>
+        </div>
+        <div class="prob-card">
+          <div class="prob-card-q">❝ "Non ho tempo di imparare una nuova tecnologia"</div>
+          <div class="prob-card-a">Ironia: è esattamente il motivo per cui devi farlo. Chi impara Claude risparmia 3+ ore al giorno.</div>
+        </div>
+        <div class="prob-card" style="border-left-color:var(--teal)">
+          <div class="prob-card-q" style="color:var(--teal)">✓ La soluzione è qui sotto.</div>
+          <div class="prob-card-a">Un manuale pratico, in italiano, scritto per professionisti normali — non per sviluppatori.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DATI MERCATO -->
+<section id="dati">
+  <div class="container">
+    <h2 class="dati-title fade-up">Il mercato italiano dell'AI è <em>esploso.</em><br>La formazione è ancora al palo.</h2>
+    <div class="dati-grid fade-up delay-1">
+      <div class="dati-cell">
+        <div class="dati-num">+58%</div>
+        <div class="dati-lbl">Crescita mercato AI Italia in un anno</div>
+        <div class="dati-source">Osservatorio PoliMi 2025</div>
+      </div>
+      <div class="dati-cell">
+        <div class="dati-num">83,6%</div>
+        <div class="dati-lbl">Professionisti senza formazione AI strutturata</div>
+        <div class="dati-source">vs media EU 20%</div>
+      </div>
+      <div class="dati-cell">
+        <div class="dati-num">71%</div>
+        <div class="dati-lbl">Grandi aziende che usano già Claude o AI simili</div>
+        <div class="dati-source">Anthropic Report 2025</div>
+      </div>
+    </div>
+    <div class="dati-alert fade-up delay-2">
+      <p>Il 71% delle grandi aziende usa già l'AI. Meno del 10% delle PMI ha fatto lo stesso.<br><strong>La finestra di vantaggio per i professionisti che si formano adesso è enorme — e si chiuderà presto.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUZIONE -->
+<section id="soluzione">
+  <div class="container">
+    <div class="sol-grid">
+      <div class="fade-up">
+        <div class="section-label">La soluzione</div>
+        <h2 class="sol-h2">L'unica guida italiana che ti porta da zero a professionista Claude in un weekend</h2>
+        <p class="sol-p">Non un corso da 40 ore. Non un tutorial generico in inglese. Un manuale pratico, denso, orientato ai risultati — che puoi leggere sabato mattina e usare già dal lunedì.</p>
+        <div class="sol-benefits">
+          <div class="sol-benefit">
+            <div class="sol-check"><svg fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+            <div class="sol-benefit-text"><strong>100 prompt pronti da copiare</strong> — apri Claude, incolla, ottieni il risultato. Zero sforzo creativo.</div>
+          </div>
+          <div class="sol-benefit">
+            <div class="sol-check"><svg fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+            <div class="sol-benefit-text"><strong>Formula dei 4 Elementi</strong> — il sistema per scrivere qualsiasi prompt professionale in 30 secondi.</div>
+          </div>
+          <div class="sol-benefit">
+            <div class="sol-check"><svg fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+            <div class="sol-benefit-text"><strong>7 errori da evitare</strong> — quello che quasi tutti i principianti sbagliano e come correggerlo subito.</div>
+          </div>
+          <div class="sol-benefit">
+            <div class="sol-check"><svg fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+            <div class="sol-benefit-text"><strong>Piano dei 30 giorni</strong> — come trasformare Claude in un'abitudine produttiva quotidiana.</div>
+          </div>
+          <div class="sol-benefit">
+            <div class="sol-check"><svg fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+            <div class="sol-benefit-text"><strong>In italiano, per professionisti normali</strong> — zero tecnicismi, zero coding, zero paura.</div>
+          </div>
+        </div>
+      </div>
+      <div class="sol-visual fade-up delay-2">
+        <div class="sol-visual-title">Cosa c'è dentro — 100 prompt in 7 categorie</div>
+        <div class="sol-categories">
+          <div class="sol-cat">
+            <div class="sol-cat-info"><div class="sol-cat-dot" style="background:#378ADD"></div><div class="sol-cat-name">Email e Comunicazione</div></div>
+            <div class="sol-cat-count">15 prompt</div>
+          </div>
+          <div class="sol-cat">
+            <div class="sol-cat-info"><div class="sol-cat-dot" style="background:#1D9E75"></div><div class="sol-cat-name">Testi e Scrittura</div></div>
+            <div class="sol-cat-count">15 prompt</div>
+          </div>
+          <div class="sol-cat">
+            <div class="sol-cat-info"><div class="sol-cat-dot" style="background:#C8982A"></div><div class="sol-cat-name">Ricerca e Analisi</div></div>
+            <div class="sol-cat-count">15 prompt</div>
+          </div>
+          <div class="sol-cat">
+            <div class="sol-cat-info"><div class="sol-cat-dot" style="background:#6D28D9"></div><div class="sol-cat-name">Lavoro e Produttività</div></div>
+            <div class="sol-cat-count">15 prompt</div>
+          </div>
+          <div class="sol-cat">
+            <div class="sol-cat-info"><div class="sol-cat-dot" style="background:#D4537E"></div><div class="sol-cat-name">Social Media</div></div>
+            <div class="sol-cat-count">15 prompt</div>
+          </div>
+          <div class="sol-cat">
+            <div class="sol-cat-info"><div class="sol-cat-dot" style="background:#0D7D6C"></div><div class="sol-cat-name">Studio e Apprendimento</div></div>
+            <div class="sol-cat-count">15 prompt</div>
+          </div>
+          <div class="sol-cat">
+            <div class="sol-cat-info"><div class="sol-cat-dot" style="background:#E24B4A"></div><div class="sol-cat-name">Brainstorming e Idee</div></div>
+            <div class="sol-cat-count">10 prompt</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMPT PREVIEW -->
+<section id="prompts">
+  <div class="container">
+    <div class="pr-header fade-up">
+      <div class="section-label">Anteprima esclusiva</div>
+      <h2 class="pr-h2">Alcuni dei 100 prompt che trovi dentro</h2>
+      <p class="pr-sub">Ecco 6 dei 100 prompt pronti all'uso. Copia, incolla su Claude, ottieni il risultato.</p>
+    </div>
+    <div class="pr-grid fade-up delay-1">
+      <div class="pr-card">
+        <div class="pr-card-num">Prompt #01 — Email</div>
+        <div class="pr-card-title">Email di presentazione professionale</div>
+        <div class="pr-card-preview">Sei un assistente di comunicazione professionale. Scrivi un'email di presentazione per [nome] che lavora come [professione]...</div>
+      </div>
+      <div class="pr-card">
+        <div class="pr-card-num">Prompt #18 — Scrittura</div>
+        <div class="pr-card-title">Articolo blog ottimizzato SEO</div>
+        <div class="pr-card-preview">Sei un content writer SEO. Scrivi un articolo di circa 600 parole su [argomento] per [target]. Keyword principale: [keyword]...</div>
+      </div>
+      <div class="pr-card">
+        <div class="pr-card-num">Prompt #32 — Analisi</div>
+        <div class="pr-card-title">Analisi SWOT completa</div>
+        <div class="pr-card-preview">Sei un business analyst. Crea un'analisi SWOT per [azienda/progetto/idea]. Settore: [settore]. Sii specifico e concreto...</div>
+      </div>
+      <div class="pr-card pr-blur">
+        <div class="pr-card-num">Prompt #47 — Lavoro</div>
+        <div class="pr-card-title">Preparazione a una negoziazione</div>
+        <div class="pr-card-preview">Devo negoziare [oggetto] con [controparte]. Posizione di partenza: [posizione]. Obiettivo minimo accettabile (BATNA)...</div>
+      </div>
+      <div class="pr-card pr-blur">
+        <div class="pr-card-num">Prompt #65 — Social</div>
+        <div class="pr-card-title">Bio per profilo social — 3 versioni</div>
+        <div class="pr-card-preview">Scrivi una bio per [Instagram/LinkedIn] per [nome/brand] che fa [attività]. Tono: [professionale/personale]...</div>
+      </div>
+      <div class="pr-card pr-blur">
+        <div class="pr-card-num">Prompt #93 — Idee</div>
+        <div class="pr-card-title">Nome per brand, prodotto o progetto</div>
+        <div class="pr-card-preview">Devo trovare un nome per [brand/prodotto] che fa [descrizione]. Target: [pubblico]. Dammi 20 proposte divise in 4 categorie...</div>
+      </div>
+    </div>
+    <div class="pr-cta fade-up delay-2">
+      <a href="#pricing" class="btn-primary" style="font-size:15px">Sblocca tutti i 100 prompt per €27 →</a>
+      <p class="pr-cta-note">I restanti 94 prompt sono nel manuale. Prezzo early bird per le prossime 48h.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PER CHI -->
+<section id="perchi">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:48px" class="fade-up">
+      <div class="section-label">È per te?</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(26px,3vw,38px);color:var(--navy)">Questo manuale è perfetto per te se...</h2>
+    </div>
+    <div class="pc-grid fade-up delay-1">
+      <div class="pc-card yes">
+        <div class="pc-card-title">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Questo manuale È per te
+        </div>
+        <div class="pc-item"><span class="pc-icon-yes">✓</span> Sei un professionista, imprenditore o libero professionista che vuole lavorare meglio</div>
+        <div class="pc-item"><span class="pc-icon-yes">✓</span> Senti di perdere troppo tempo su attività ripetitive (email, testi, ricerche)</div>
+        <div class="pc-item"><span class="pc-icon-yes">✓</span> Hai sentito parlare di Claude ma non sai come usarlo davvero</div>
+        <div class="pc-item"><span class="pc-icon-yes">✓</span> Vuoi qualcosa di pratico, in italiano, senza tecnicismi</div>
+        <div class="pc-item"><span class="pc-icon-yes">✓</span> Hai massimo un weekend per imparare qualcosa di nuovo</div>
+        <div class="pc-item"><span class="pc-icon-yes">✓</span> Vuoi essere tra i primi professionisti italiani a padroneggiare l'AI</div>
+      </div>
+      <div class="pc-card no">
+        <div class="pc-card-title">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Non è per te se...
+        </div>
+        <div class="pc-item"><span class="pc-icon-no">✗</span> Sei uno sviluppatore che cerca documentazione tecnica sull'API di Claude</div>
+        <div class="pc-item"><span class="pc-icon-no">✗</span> Vuoi un corso universitario approfondito sull'intelligenza artificiale</div>
+        <div class="pc-item"><span class="pc-icon-no">✗</span> Non intendi mai usare Claude nel tuo lavoro quotidiano</div>
+        <div class="pc-item"><span class="pc-icon-no">✗</span> Stai cercando un tool magico che lavori al posto tuo senza alcuno sforzo</div>
+        <div class="pc-item"><span class="pc-icon-no">✗</span> Hai già una formazione avanzata sull'uso professionale di Claude AI</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GARANZIA -->
+<section id="garanzia">
+  <div class="container">
+    <div class="gar-inner fade-up">
+      <div class="gar-badge">
+        <div class="gar-badge-num">30</div>
+        <div class="gar-badge-txt">Giorni</div>
+      </div>
+      <h2 class="gar-h2">Garanzia totale 30 giorni.<br>Nessuna domanda.</h2>
+      <p class="gar-p">Leggi il manuale. Prova i prompt. Se entro 30 giorni non hai risparmiato almeno 1 ora al giorno nel tuo lavoro, ti rimborsiamo tutto. Subito. Senza chiedere spiegazioni.</p>
+      <div class="gar-quote">"Il rischio è completamente nostro. Il vantaggio è completamente tuo."</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="pr2-header fade-up">
+      <div class="section-label">Scegli il tuo accesso</div>
+      <h2 class="pr2-h2">Inizia oggi. Vedi i risultati da lunedì.</h2>
+      <p class="pr2-sub">Offerta di lancio attiva per le prossime <span id="p-countdown" style="color:var(--red);font-weight:600">47:23:11</span> — poi il prezzo sale</p>
+    </div>
+    <div style="max-width:440px;margin:0 auto 32px;" class="fade-up delay-1">
+      <div class="price-card featured" style="padding:36px 36px 32px;">
+        <div class="price-top-badge">⚡ Prezzo di Lancio — Offerta Limitata</div>
+        <div style="text-align:center;margin-bottom:8px;">
+          <div class="price-name" style="font-size:13px;letter-spacing:1.5px;">Il Manuale di Claude</div>
+        </div>
+        <div style="text-align:center;margin-bottom:6px;">
+          <span style="font-size:15px;color:#aaa;text-decoration:line-through;">Valore €97</span>
+        </div>
+        <div style="display:flex;align-items:flex-start;justify-content:center;gap:4px;margin-bottom:8px;">
+          <div class="price-currency" style="font-size:26px;margin-top:8px;">€</div>
+          <div class="price-amount" style="color:var(--gold);font-size:80px;line-height:1;">27</div>
+        </div>
+        <div style="text-align:center;margin-bottom:28px;">
+          <span style="font-size:13px;color:var(--red);font-weight:600;">⚡ Offerta valida solo per le prossime 48 ore</span>
+        </div>
+        <div class="price-features" style="margin-bottom:28px;">
+          <div class="price-feat"><span class="feat-check">✓</span> Il Manuale di Claude — PDF completo (35 pagine)</div>
+          <div class="price-feat"><span class="feat-check">✓</span> 100 prompt pronti all'uso in 7 categorie</div>
+          <div class="price-feat"><span class="feat-check">✓</span> La Formula dei 4 Elementi per prompt perfetti</div>
+          <div class="price-feat"><span class="feat-check">✓</span> Piano dei 30 giorni per prendere l'abitudine</div>
+          <div class="price-feat"><span class="feat-check">✓</span> Aggiornamenti gratuiti a vita</div>
+          <div class="price-feat" style="color:var(--teal);font-weight:500;"><span style="color:var(--teal);">★</span> Accesso alla community privata</div>
+          <div class="price-feat" style="color:var(--teal);font-weight:500;"><span style="color:var(--teal);">★</span> Garanzia soddisfatti o rimborsati 30 giorni</div>
+        </div>
+        <button class="price-cta gold" style="font-size:16px;padding:16px;" onclick="alert('Collegare a Gumroad/Stripe per acquisto')">
+          Voglio Il Manuale — Solo €27 →
+        </button>
+        <div style="text-align:center;margin-top:14px;font-size:12px;color:var(--muted);">
+          PDF via email · Accesso immediato · Pagamento sicuro
+        </div>
+      </div>
+    </div>
+    <p class="price-note fade-up delay-2">💳 Pagamento sicuro via Stripe · PDF disponibile subito dopo l'acquisto · Garanzia 30 giorni</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="faq-header fade-up">
+      <div class="section-label">Hai dubbi?</div>
+      <h2 class="faq-h2">Domande frequenti</h2>
+    </div>
+    <div class="faq-list fade-up delay-1">
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Devo avere competenze tecniche per usare questo manuale?
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        </button>
+        <div class="faq-a">Zero competenze tecniche richieste. Se sai usare WhatsApp, sai usare Claude. Il manuale è scritto esplicitamente per persone che non hanno mai usato l'AI prima.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Quanto tempo ci vuole per leggere il manuale?
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        </button>
+        <div class="faq-a">Il manuale è di 35 pagine dense ma leggibili. Puoi leggerlo in 2-3 ore. Puoi iniziare a usare i prompt già mentre leggi. Molte persone lo finiscono in una mattina di sabato.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Devo pagare Claude per usarlo?
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        </button>
+        <div class="faq-a">Claude ha un piano gratuito su claude.ai che è più che sufficiente per iniziare e per la maggior parte degli usi. Il piano Pro costa circa €20/mese ma non è necessario. Il manuale ti insegna a fare tanto anche con il piano gratuito.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Come ricevo il manuale dopo l'acquisto?
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        </button>
+        <div class="faq-a">Immediatamente via email come file PDF. Nessun'attesa, nessuna spedizione. Puoi scaricarlo su computer, tablet o smartphone e tenerlo con te.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Come funziona la garanzia 30 giorni?
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        </button>
+        <div class="faq-a">Semplice: se entro 30 giorni dall'acquisto non sei soddisfatto per qualsiasi motivo, scrivi un'email e ricevi il rimborso completo entro 24 ore. Nessuna domanda, nessuna burocrazia.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Il manuale verrà aggiornato quando Claude cambia?
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        </button>
+        <div class="faq-a">Sì. Claude evolve, il manuale evolve con lui. Gli acquirenti early bird ricevono tutti gli aggiornamenti futuri gratuitamente. Chi acquista dopo pagherà per le versioni aggiornate.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="finalcta">
+  <div class="container">
+    <div class="finalcta-inner fade-up">
+      <h2 class="finalcta-h2">Il momento giusto era ieri.<br>Il secondo momento migliore è <em>adesso.</em></h2>
+      <p class="finalcta-p">Ogni giorno senza Claude è un giorno in cui i tuoi colleghi ti stanno guadagnando vantaggio. Un weekend di lettura. Una vita lavorativa più leggera.</p>
+      <div class="finalcta-price-row">
+        <div class="fcp-old">€97</div>
+        <div class="fcp-new"><small>€</small>27</div>
+        <div style="font-size:13px;color:rgba(200,152,42,.7);line-height:1.4;font-weight:600;">Offerta<br>lancio</div>
+      </div>
+      <button class="finalcta-btn" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">
+        Voglio Il Manuale di Claude →
+      </button>
+      <div class="finalcta-trust">
+        <div class="trust-item">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          Pagamento sicuro Stripe
+        </div>
+        <div class="trust-item">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          Garanzia 30 giorni
+        </div>
+        <div class="trust-item">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          PDF via email istantaneo
+        </div>
+        <div class="trust-item">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          Aggiornamenti gratuiti
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p>© 2026 Il Manuale di Claude — guida-claude.com · Tutti i diritti riservati · <a href="#" style="color:rgba(255,255,255,.3)">Privacy</a></p>
+  </div>
+</footer>
+
+<script>
+// COUNTDOWN TIMER
+function startCountdown(seconds, el) {
+  const update = () => {
+    if (seconds <= 0) { el.textContent = 'SCADUTO'; return; }
+    const h = Math.floor(seconds / 3600);
+    const m = Math.floor((seconds % 3600) / 60);
+    const s = seconds % 60;
+    el.textContent = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    seconds--;
+    setTimeout(update, 1000);
+  };
+  update();
+}
+
+const initialSeconds = 47 * 3600 + 23 * 60 + 11;
+const cd1 = document.getElementById('countdown');
+const cd2 = document.getElementById('p-countdown');
+if (cd1) startCountdown(initialSeconds, cd1);
+if (cd2) startCountdown(initialSeconds, cd2);
+
+// COUNTER ANIMATION
+const counters = document.querySelectorAll('[data-target]');
+const animateCounters = (entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const target = parseInt(el.dataset.target);
+    let current = 0;
+    const step = target / 40;
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = Math.floor(current);
+      if (current >= target) clearInterval(timer);
+    }, 30);
+    observer.unobserve(el);
+  });
+};
+const observer = new IntersectionObserver(animateCounters, { threshold: 0.5 });
+counters.forEach(c => observer.observe(c));
+
+// SCROLL ANIMATIONS
+const fadeEls = document.querySelectorAll('.fade-up');
+const fadeObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); fadeObserver.unobserve(e.target); } });
+}, { threshold: 0.1 });
+fadeEls.forEach(el => fadeObserver.observe(el));
+
+// FAQ TOGGLE
+function toggleFaq(btn) {
+  const answer = btn.nextElementSibling;
+  const isOpen = answer.classList.contains('open');
+  document.querySelectorAll('.faq-a.open').forEach(a => { a.classList.remove('open'); a.previousElementSibling.classList.remove('open'); });
+  if (!isOpen) { answer.classList.add('open'); btn.classList.add('open'); }
+}
+</script>
+</body>
+</html>
